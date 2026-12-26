@@ -201,9 +201,9 @@ async def test_lost_supervisor_is_noticed_and_recoverable():
 
     s = await make(port="25873")
     await running(s)
-    pid = json.loads((s.state_dir / "run.json").read_text())["pid"]
-    sup = psutil.Process(pid)
-    java = sup.children()[0]
+    run = json.loads((s.state_dir / "run.json").read_text())
+    sup = psutil.Process(run["pid"])
+    java = psutil.Process(run["java_pid"])
     java.suspend()  # so it can't notice its input closing
     sup.kill()
 
