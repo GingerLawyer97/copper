@@ -1,0 +1,300 @@
+Screen { background: $background; }
+* { scrollbar-size-vertical: 1; }
+
+#top { height: 1; background: $surface; padding: 0 2; }
+#brand { width: 1fr; }
+#summary { width: auto; }
+#body { height: 1fr; }
+
+/* Buttons: flat pills with no tall bevel block borders */
+Button {
+    height: 1;
+    min-width: 10;
+    padding: 0 1;
+    border: none;
+    background: $panel;
+    color: $foreground;
+    text-style: bold;
+    content-align: center middle;
+}
+Button:hover { background: $panel-lighten-1; }
+Button:focus { background: $panel-lighten-1; text-style: $button-focus-text-style; }
+Button.-active { background: $panel-darken-1; tint: $background 20%; }
+Button:disabled { color: $muted; text-opacity: 0.55; text-style: none; }
+
+Button.-primary { background: $primary; color: $button-color-foreground; }
+Button.-primary:hover, Button.-primary:focus { background: $primary-darken-1; }
+Button.-success { background: $success; color: $button-color-foreground; }
+Button.-success:hover, Button.-success:focus { background: $success-darken-1; }
+Button.-error { background: $error; color: $button-color-foreground; }
+Button.-error:hover, Button.-error:focus { background: $error-darken-1; }
+
+Button.toast-close {
+    width: 3;
+    min-width: 3;
+    max-width: 3;
+    padding: 0;
+    background: transparent;
+    color: $muted;
+}
+Button.toast-close:hover, Button.toast-close:focus {
+    background: $panel-lighten-2;
+    color: $foreground;
+}
+
+/* Sidebar */
+#sidebar { width: 30; background: $surface; padding: 1 1; }
+#servers { height: 1fr; background: transparent; margin-bottom: 1; }
+#servers > ListItem {
+    height: 3;
+    margin-bottom: 1;
+    padding: 0 1;
+    background: transparent;
+    color: $foreground;
+    border-left: heavy transparent;
+}
+#servers > ListItem.-hovered { background: $panel 50%; }
+#servers > ListItem.-highlight { background: $panel; border-left: heavy $border-blurred; color: $foreground; }
+#servers:focus > ListItem.-highlight { background: $panel; border-left: heavy $primary; color: $foreground; }
+#sidebar Button { width: 100%; }
+.-narrow #sidebar { width: 22; }
+
+/* Empty state */
+#empty { align: center middle; }
+#empty > * { width: 100%; height: auto; margin-bottom: 1; text-align: center; }
+#new-first:focus { text-style: bold; background: $primary-darken-1; }
+
+/* Server detail */
+#detail { padding: 1 2 0 2; }
+#head { height: 3; }
+#heading { width: 1fr; height: 100%; }
+#title, #subtitle { height: 1; }
+#subtitle { margin-top: 1; }
+#access-row { height: auto; margin-top: 1; display: none; }
+#lan-row { height: auto; width: 100%; }
+#ip-spoiler {
+    width: auto;
+    min-width: 0;
+    height: 1;
+    padding: 0 1;
+    background: $panel;
+    color: $muted;
+    text-style: none;
+}
+#ip-spoiler:hover, #ip-spoiler:focus {
+    background: $panel-lighten-1;
+    color: $foreground;
+    text-style: bold;
+}
+#lan-note { width: auto; max-width: 1fr; height: auto; }
+.-narrow #lan-row { layout: vertical; }
+.-narrow #playit-btn { margin-left: 0; }
+#playit-btn {
+    width: auto;
+    min-width: 0;
+    height: 1;
+    padding: 0 1;
+    margin-left: 1;
+    background: $panel;
+    color: $primary;
+    text-style: bold;
+}
+#playit-btn:hover, #playit-btn:focus {
+    background: $primary;
+    color: $button-color-foreground;
+    text-style: bold;
+}
+#head > Button { margin-left: 1; margin-top: 1; min-width: 11; }
+
+#meters { height: 3; margin: 1 0 0 0; }
+Meter { width: 1fr; height: 3; margin-right: 3; }
+#players { margin-right: 0; }
+Meter Horizontal { height: 1; }
+.meter-label { width: 1fr; color: $muted; }
+.meter-value { width: auto; }
+History, .meter-detail { height: 1; color: $success; }
+.-short #meters { display: none; }
+
+Activity { margin-top: 1; }
+#tabs { height: 1fr; margin-top: 1; }
+TabPane { padding: 1 0 0 0; }
+
+#log { scrollbar-size-horizontal: 0; height: 1fr; background: $surface; padding: 0 1; }
+#command { margin-top: 1; }
+.-short #command { margin-top: 0; }
+#items, #saved, #player-list, #file-list { height: 1fr; background: $surface; }
+DataTable > .datatable--header { background: $surface; color: $muted; text-style: bold; }
+DataTable > .datatable--header-hover { background: $panel 50%; }
+DataTable > .datatable--even-row { background: $surface; }
+DataTable > .datatable--odd-row { background: $panel 35%; }
+DataTable > .datatable--cursor { background: $primary 22%; color: $foreground; text-style: none; }
+DataTable:focus > .datatable--cursor { background: $primary 32%; color: $foreground; text-style: bold; }
+.blank { height: 1fr; content-align: center middle; color: $muted; background: $surface; }
+
+/* Whitelist add row in Settings */
+#whitelist-box { height: auto; margin: 0 0 1 0; padding-left: 0; }
+#whitelist-add { height: 3; }
+#whitelist-name { width: 1fr; }
+#whitelist-btn { margin: 1 0 0 1; }
+#whitelist-names { color: $muted; padding: 0 1; }
+
+/* Logs tab */
+#logs-bar { height: 3; margin-bottom: 1; }
+#log-select { width: 1fr; }
+#logs-bar Button { margin: 1 0 0 1; min-width: 8; padding: 0 1; }
+#log-view { scrollbar-size-horizontal: 0; height: 1fr; background: $surface; padding: 0 1; }
+.find-bar { height: 3; margin-bottom: 1; display: none; }
+.find-bar.-on { display: block; }
+
+/* Files tab */
+#files-bar { height: 1; margin-bottom: 1; }
+#files-path { width: 1fr; padding: 0 1; color: $muted; }
+#files-bar Button { margin-left: 1; min-width: 6; padding: 0 1; }
+#files-bar #files-up { margin-left: 0; }
+
+/* File viewer / editor modal */
+#file-viewer {
+    width: 100;
+    max-width: 96%;
+    height: 90%;
+    max-height: 40;
+    background: $surface;
+    border: round $border-blurred;
+    padding: 1 2;
+}
+#file-editor {
+    height: 1fr;
+    background: $background;
+    border: round $border-blurred;
+}
+#file-editor:focus {
+    border: round $primary;
+}
+#file-status {
+    color: $muted;
+    height: 1;
+}
+
+.buttons { height: 1; margin-top: 1; align-horizontal: right; }
+.tab-buttons { margin: 0 0 1 0; }
+.buttons Button { margin-left: 1; }
+.-narrow .buttons Button { min-width: 8; padding: 0 1; }
+.-narrow #content .buttons Button { min-width: 7; padding: 0 1; }
+.-short .buttons { margin-top: 0; }
+.-short .tab-buttons { margin-bottom: 0; }
+
+Switch { border: none; background: transparent; padding: 0; height: 1; }
+Switch:focus { border: none; background: transparent; }
+Switch > .switch--slider { color: $border-blurred; background: $panel; }
+Switch.-on > .switch--slider { color: $success; background: $panel; }
+
+/* Forms: rounded box-drawing borders instead of tall block glyphs */
+Input, Select > SelectCurrent {
+    border: round $border-blurred;
+    background: $background 35%;
+    padding: 0 1;
+}
+Input:focus, Select:focus > SelectCurrent {
+    border: round $primary;
+    background: $background 55%;
+}
+Input.-invalid { border: round $error 75%; }
+Input.-invalid:focus { border: round $error; }
+Select > SelectOverlay {
+    border: round $primary;
+    background: $surface;
+    padding: 0;
+}
+Select > SelectOverlay:focus { border: round $primary; }
+
+#form { height: 1fr; background: $surface; padding: 1 2; }
+Field { height: auto; min-height: 3; margin-bottom: 1; }
+.field-text { width: 2fr; height: auto; padding: 1 2 0 0; }
+.field-text Label { width: 100%; }
+Field > Input, Field > Select { width: 3fr; }
+.hint { color: $muted; }
+Field > Switch { border: none; height: 1; margin-top: 1; background: transparent; }
+Collapsible { background: transparent; border: none; padding: 0; }
+CollapsibleTitle { padding: 0 1; }
+CollapsibleTitle:focus { background: $panel; color: $foreground; }
+
+/* Dialogs */
+ModalScreen { align: center middle; background: $background 75%; }
+.dialog { width: 62; max-width: 90%; height: auto; max-height: 85%; background: $surface; border: round $border-blurred; padding: 1 2; }
+.dialog-title { text-style: bold; width: 100%; margin-bottom: 1; }
+.dialog-body { width: 100%; color: $muted; margin-bottom: 1; }
+.dialog OptionList { height: 10; margin-bottom: 1; }
+#version-channel { margin-bottom: 1; }
+.-short .dialog { max-height: 96%; padding: 0 2; }
+.-short .dialog OptionList { height: 8; }
+#shortcuts-dialog {
+    width: 76;
+    max-width: 94%;
+    height: auto;
+    max-height: 88%;
+    background: $surface;
+    border: round $border-blurred;
+    padding: 1 2;
+}
+#shortcuts-body { height: 1fr; }
+.shortcut-group { margin-top: 1; }
+.shortcut-row { height: 1; }
+.-short #shortcuts-dialog { max-height: 96%; padding: 0 2; }
+
+OptionList {
+    background: $background 35%;
+    border: round $border-blurred;
+    padding: 0;
+}
+OptionList:focus {
+    border: round $primary;
+    background: $background 35%;
+}
+OptionList > .option-list--option { padding: 0 1; }
+OptionList > .option-list--option-highlighted { background: $panel; color: $foreground; text-style: none; }
+OptionList:focus > .option-list--option-highlighted { background: $primary 28%; color: $foreground; text-style: none; }
+
+#wizard, #browse {
+    width: 100;
+    max-width: 96%;
+    height: 90%;
+    max-height: 40;
+    background: $surface;
+    border: round $border-blurred;
+    padding: 1 2;
+}
+#wizard Steps { height: 1; margin-bottom: 1; }
+#wizard ContentSwitcher { height: 1fr; }
+#software, #version, #details, #install { height: 1fr; }
+#loaders { width: 34; height: 1fr; }
+#about {
+    width: 1fr;
+    height: 1fr;
+    margin-left: 2;
+    padding: 1 2;
+    border: round $border-blurred;
+    background: $background 35%;
+}
+.toolbar { height: 3; margin-bottom: 1; }
+.toolbar Label { width: auto; margin: 1 1 0 2; color: $muted; }
+.toolbar Switch { border: none; height: 1; margin-top: 1; background: transparent; }
+.toolbar Input { width: 1fr; }
+.toolbar Select { width: 19; margin-left: 1; }
+.toolbar #source { width: 16; }
+#versions, #results { height: 1fr; }
+#fields { height: 1fr; padding-right: 1; }
+#eula { border: none; background: transparent; padding: 0; margin-top: 1; width: 100%; height: 1; }
+#eula:focus { border: none; background: transparent; text-style: bold; }
+#eula > .toggle--button { color: $muted; background: transparent; }
+#eula.-on > .toggle--button { color: $success; background: transparent; }
+#eula:focus > .toggle--label { color: $foreground; background: transparent; text-style: bold underline; }
+#install-title { height: 1; }
+#install-log { height: 1fr; margin-top: 1; background: $background; border: round $border-blurred; padding: 0 1; }
+#problem { width: 100%; color: $error; margin-top: 1; }
+#browse > Label { margin-bottom: 1; }
+.-short #wizard, .-short #browse { height: 100%; padding: 0 1; }
+.-short .toolbar { margin-bottom: 0; }
+.-narrow .toolbar Select { width: 15; }
+.-narrow .toolbar #source { width: 14; }
+.-narrow #loaders { width: 30; }
+.-narrow #about { margin-left: 1; padding: 1 1; }

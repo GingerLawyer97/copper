@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "copper-mc"
+version = "0.1.0"
+description = "Set up and run Minecraft servers on your own computer, from a polished terminal UI."
+readme = "README.md"
+requires-python = ">=3.11.4"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tanmay Kamboj" }]
+keywords = ["minecraft", "server", "tui", "textual", "modrinth", "curseforge"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = ["textual>=8.0,<9", "httpx>=0.27,<1", "typer>=0.15", "psutil>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=1"]
+
+[project.urls]
+Homepage = "https://github.com/GingerLawyer97/copper"
+Repository = "https://github.com/GingerLawyer97/copper"
+Issues = "https://github.com/GingerLawyer97/copper/issues"
+
+[project.scripts]
+copper = "copper.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/copper"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
