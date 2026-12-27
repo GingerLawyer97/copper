@@ -13,13 +13,13 @@ Live server console
 ![copper console](docs/screenshots/console.svg)
 
 New server wizard
-![new server wizard](docs/screenshots/wizard.svg) |
+![new server wizard](docs/screenshots/wizard.svg)
 
 Browse Modrinth & CurseForge (multi-select)
 ![browse content](docs/screenshots/browse.svg)
 
 Theme picker (`t`, live preview)
-![theme picker](docs/screenshots/themes.svg) |
+![theme picker](docs/screenshots/themes.svg)
 
 ## Features
 
