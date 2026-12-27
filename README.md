@@ -3,6 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/copper-mc)](https://pypi.org/project/copper-mc/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![CI](https://github.com/GingerLawyer97/copper/actions/workflows/ci.yml/badge.svg)](https://github.com/GingerLawyer97/copper/actions/workflows/ci.yml)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/9BUcXMB5nF)
 
 Set up and run Minecraft: Java Edition servers on your own computer, from a polished terminal UI.
 
@@ -127,6 +128,10 @@ pytest          # needs JDK 21 (javac and jar); runs offline against stand-ins
 ```
 
 `supervisor.py` is the background process that owns each running server. The UI and CLI both talk to it through `process.py`.
+
+## Community
+
+Questions, feedback, or need help setting up a server? Join the [copper Discord server](https://discord.gg/9BUcXMB5nF).
 
 ## License
 
