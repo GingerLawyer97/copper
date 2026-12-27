@@ -9,13 +9,17 @@ Set up and run Minecraft: Java Edition servers on your own computer, from a poli
 
 ## Screenshots
 
-| Live server console | New server wizard |
-| :---: | :---: |
-| ![copper console](docs/screenshots/console.svg) | ![new server wizard](docs/screenshots/wizard.svg) |
+Live server console
+![copper console](docs/screenshots/console.svg)
 
-| Browse Modrinth & CurseForge (multi-select) | Theme picker (`t`, live preview) |
-| :---: | :---: |
-| ![browse content](docs/screenshots/browse.svg) | ![theme picker](docs/screenshots/themes.svg) |
+New server wizard
+![new server wizard](docs/screenshots/wizard.svg) |
+
+Browse Modrinth & CurseForge (multi-select)
+![browse content](docs/screenshots/browse.svg)
+
+Theme picker (`t`, live preview)
+![theme picker](docs/screenshots/themes.svg) |
 
 ## Features
 
