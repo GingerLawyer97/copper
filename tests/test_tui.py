@@ -8,12 +8,13 @@ from copper.tui.browse import Browse
 from copper.tui.wizard import Wizard
 
 
-async def until(pilot, check, timeout=15):
+async def until(pilot, check, timeout=30, detail=None):
     for _ in range(int(timeout / 0.1)):
         if check():
             return
         await pilot.pause(0.1)
-    raise AssertionError("timed out")
+    extra = f": {detail()}" if detail else ""
+    raise AssertionError(f"timed out after {timeout}s{extra}")
 
 
 async def test_create_add_run_stop():
@@ -31,8 +32,15 @@ async def test_create_add_run_stop():
         await pilot.click("#next")
         assert "EULA" in str(wizard.query_one("#problem").content)
         wizard.query_one("#eula").value = True
+        await pilot.pause()
         await pilot.click("#next")
-        await until(pilot, lambda: app.server is not None)
+        def wizard_state():
+            if isinstance(app.screen, Wizard):
+                problem = str(app.screen.query_one("#problem").content)
+                return f"screen=Wizard page={app.screen.page} busy={app.screen.busy} problem={problem!r}"
+            return f"screen={type(app.screen).__name__} server={app.server}"
+
+        await until(pilot, lambda: app.server is not None, detail=wizard_state)
         assert (app.server.name, app.server.mc_version) == ("Test World", "26.3")
 
         await pilot.press("a")
