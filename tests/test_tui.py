@@ -32,7 +32,8 @@ async def test_create_add_run_stop():
         await pilot.click("#next")
         assert "EULA" in str(wizard.query_one("#problem").content)
         wizard.query_one("#eula").value = True
-        await pilot.pause()
+        # Textual ignores clicks on a Button while its 0.2s "-active" flash is set.
+        await until(pilot, lambda: not wizard.query_one("#next").has_class("-active"))
         await pilot.click("#next")
         def wizard_state():
             if isinstance(app.screen, Wizard):
